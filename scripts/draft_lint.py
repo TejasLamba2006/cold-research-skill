@@ -46,6 +46,8 @@ def lint(text: str, company: str, dossier: dict | None) -> list[str]:
     if not m:
         return ["format: expected 'Subject: ...' then a blank line then the body"]
     subject, raw_body = m.group(1), m.group(2).strip()
+    if "\\n" in raw_body or "\\n" in subject:
+        problems.append("format: literal backslash-n in text; use real newlines (this shows as '\\n' in Gmail)")
     spans = re.findall(r"\*\*(.+?)\*\*", raw_body)
     body = raw_body.replace("**", "")
     low_body, low_subject = body.lower(), subject.lower()

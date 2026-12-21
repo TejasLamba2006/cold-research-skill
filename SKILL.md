@@ -62,7 +62,7 @@ third touch starts to hurt.
      never a referral or mentoring request.
    - **Bold 2 or 3 short spans** (5 words max each) for what a reader with ten
      seconds must catch: who you are ("final-year CSE student"), the proof
-     ("95 merged PRs"), sometimes the ask. Write them as `**text**` in the draft.
+     ("147 merged PRs"), sometimes the ask. Write them as `**text**` in the draft.
      More than 3 looks like a mass mailer.
    - **Do not reuse one skeleton.** Across a batch, vary the opener (start with
      the company hook in one, the role in another), the order, and the length.
