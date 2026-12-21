@@ -77,8 +77,8 @@ third touch starts to hurt.
      length, a tidy closing line.
    - Subject: under 35 chars, lowercase, specific to them. Never "application",
      "opportunity", or the sender's name.
-   - Link the portfolio or one repo. Attach a resume only if the posting asks
-     for one.
+   - Link the portfolio or one repo. Always attach the resume PDF to every
+     cold email (`attachments` in the draft JSON).
 7. **Lint, then read it aloud.** `uv run scripts/draft_lint.py draft.txt
    --company "<name>"` must exit 0. It checks length, banned and machine-sounding
    phrases, a who-I-am opener, contractions, an admitted gap, a question, and
