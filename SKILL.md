@@ -84,11 +84,12 @@ third touch starts to hurt.
    phrases, a who-I-am opener, contractions, an admitted gap, a question, and
    sentence-length variety. Then read the draft once as the recipient. If any
    sentence sounds like a LinkedIn post, rewrite it plainer.
-8. **Draft.** `python3 scripts/render_html.py draft.txt > d.json` turns the
-   `**bold**` spans into an HTML part (plain part keeps no asterisks). Create the
-   Gmail draft from it: `draft_email -j @d.json --to <addr> [--attachments cv.pdf]`.
-   Never send. Log the draft ID, update the sheet's Outreach Status, add the
-   company to the dedup list.
+8. **Send or draft.** `python3 scripts/render_html.py draft.txt > d.json` turns the
+   `**bold**` spans into an HTML part (plain part keeps no asterisks). Default: create
+   the Gmail draft: `draft_email -j @d.json --to <addr> --attachments cv.pdf`, log
+   its ID, update the sheet's Outreach Status. If the user has authorised direct
+   sending (the auto-apply project does, via its own send script), send through
+   that script instead; never send a mail twice to one address.
 9. **Follow-up.** One, after 4 to 5 days, one line, new information if any.
    Stop after that.
 
