@@ -11,17 +11,28 @@ Usage: draft_lint.py draft.txt --company "Acme" [--dossier dossiers/acme.json]
 import argparse
 import json
 import re
+import statistics
 import sys
 
-MAX_BODY_WORDS = 100
+MAX_BODY_WORDS = 115
 MAX_SUBJECT_CHARS = 35
 MAX_PARAGRAPHS = 5
+MAX_NUMBERS = 3
+
+# Brochure and sales words.
 BANNED = [
     "passionate", "impressed", "love what you", "excited to", "opportunity",
     "synergy", "leverage", "i hope this finds you", "reaching out", "any open position",
-    "game-changing", "cutting-edge", "innovative",
+    "game-changing", "cutting-edge", "innovative", "esteemed", "respected sir",
+    "kindly", "delve",
+]
+# The "hard-hitting journalistic" register that reads as machine-written.
+PUNCHY = [
+    "the hard part", "the hard bit", "the real ", "the key ", "instead of",
+    "rather than", "that's what", "which earned", "which got me", "here's the thing",
 ]
 BANNED_SUBJECT = ["application", "opportunity", "request", "tejas"]
+ADMISSION = r"\b(haven't|have not|never|not sure|still learning|not a |no experience|new to|don't know|learning on the job)\b"
 
 
 def lint(text: str, company: str, dossier: dict | None) -> list[str]:
@@ -37,24 +48,44 @@ def lint(text: str, company: str, dossier: dict | None) -> list[str]:
     for w in BANNED_SUBJECT:
         if w in low_subject:
             problems.append(f"subject: contains '{w}'")
+
     words = len(body.split())
     if words > MAX_BODY_WORDS:
         problems.append(f"body: {words} words, max {MAX_BODY_WORDS}")
     if len([p for p in re.split(r"\n\s*\n", body) if p.strip()]) > MAX_PARAGRAPHS:
         problems.append(f"body: more than {MAX_PARAGRAPHS} paragraphs")
-    for phrase in BANNED:
+    for phrase in BANNED + PUNCHY:
         if phrase in low_body:
-            problems.append(f"body: banned phrase '{phrase}'")
+            problems.append(f"body: machine-sounding phrase '{phrase.strip()}'")
     if "\u2014" in text or "\u2013" in text:
         problems.append("text: contains an em or en dash")
     if re.search(r"\[[^\]]*\]|\{\{|\}\}|\bTODO\b|\bXXX\b", text):
         problems.append("text: leftover placeholder")
     if company.lower() not in low_body:
         problems.append(f"body: never names the company '{company}'")
-    if not re.search(r"\d", body):
+    nums = re.findall(r"\b\d[\d,.]*\b", body)
+    if not nums:
         problems.append("body: no number (proof should be quantified)")
+    if len(nums) > MAX_NUMBERS:
+        problems.append(f"body: {len(nums)} numbers, max {MAX_NUMBERS} (reads like a brag sheet)")
     if len(re.findall(r"https?://|\b\w+\.(?:com|dev|io|ai|app)\b", body)) > 2:
         problems.append("body: more than 2 links")
+
+    # Human-voice checks.
+    if not re.search(r"\bI'm\b|\bI am\b|\bI’m\b", body[:200]):
+        problems.append("voice: first 200 chars should say who you are ('I'm Name, a ... student')")
+    if "student" not in low_body:
+        problems.append("voice: never says you are a student (Indian founders look for it)")
+    if not re.search(r"\b\w+['’](?:m|ve|s|t|d|ll|re)\b", body):
+        problems.append("voice: no contractions, reads stiff")
+    if not re.search(ADMISSION, low_body):
+        problems.append("voice: no honest admission of a gap (what you have not done)")
+    sentences = [s for s in re.split(r"(?<=[.?!])\s+", re.sub(r"\s+", " ", body)) if len(s.split()) > 1]
+    lengths = [len(s.split()) for s in sentences]
+    if len(lengths) >= 4 and statistics.pstdev(lengths) < 3.5:
+        problems.append("voice: sentences are all about the same length, reads machine-even")
+    if "?" not in body:
+        problems.append("voice: no question, the ask should be a small question")
 
     if dossier is not None:
         for f in dossier.get("facts", []):

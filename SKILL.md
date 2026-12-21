@@ -39,21 +39,38 @@ third touch starts to hurt.
    address exists.
 5. **Record.** `uv run scripts/contacts.py add ...` for every person found,
    even those you do not email. The sheet is the long-term asset.
-6. **Write.** One hook from the dossier + one proof from the profile + one ask.
-   - Under 100 words, 3 to 4 short sentences, plain words.
-   - Hook is a fact about their product, stage, or a problem they have, tied to
-     something the sender actually did. No compliments ("love what you are
-     building", "impressed by").
-   - Proof is one achievement with a number, picked to match their stack.
-   - Ask is small: a reply, ten minutes, or "point me to the right person". Not
-     "any open position".
-   - Subject: short (under 35 chars), lowercase, specific to them. Never
-     "application", "opportunity", or the sender's name.
+6. **Write.** Sound like a student writing to a senior, not like a pitch.
+   Shape: who I am, why this company (one fact), one proof, one honest gap, a
+   small question. About 100 words.
+   - **Open with who you are**, in first person: "I'm Tejas, a final-year CSE
+     student in Delhi." Indian founders look for year and college, and it is
+     what a person writes first.
+   - **Hook** is one fact about their product or post, said the way you would
+     say it to a friend ("sounds like a fun problem"), not a verdict ("the hard
+     part is"). No compliments ("love what you are building", "impressed").
+   - **Proof**: one or two things you actually did, one or two numbers at most.
+     A list of wins reads like a brag sheet.
+   - **One honest gap**, from the profile or the posting: what you have not
+     done, or do not know. "I haven't built a logistics app before." This
+     lowers their risk and is the strongest human signal. It must be true.
+   - **Ask** is a small question: "Is the role still open?", "Would a quick chat
+     work?", "What would a small trial task look like?" Not "any open position",
+     never a referral or mentoring request.
+   - Vary sentence length. Use contractions (I'm, I've, haven't). Warm sign-off:
+     "Thanks," then first name. No "Respected Sir/Madam", no "kindly".
+   - **Avoid the AI register** (Paul Graham: a "hard-hitting journalistic
+     style" that "feels like being lied to"): punchy verdicts, "X, instead of
+     Y", "which earned me", three parallel clauses, every sentence the same
+     length, a tidy closing line.
+   - Subject: under 35 chars, lowercase, specific to them. Never "application",
+     "opportunity", or the sender's name.
    - Link the portfolio or one repo. Attach a resume only if the posting asks
      for one.
-7. **Humanize, then lint.** Run the text through a humanizer pass, then
-   `uv run scripts/draft_lint.py draft.txt --company "<name>"`. Fix until it
-   exits 0.
+7. **Lint, then read it aloud.** `uv run scripts/draft_lint.py draft.txt
+   --company "<name>"` must exit 0. It checks length, banned and machine-sounding
+   phrases, a who-I-am opener, contractions, an admitted gap, a question, and
+   sentence-length variety. Then read the draft once as the recipient. If any
+   sentence sounds like a LinkedIn post, rewrite it plainer.
 8. **Draft.** Create the mail as a Gmail draft. Never send. Log the draft ID,
    update the sheet's Outreach Status, add the company to the dedup list.
 9. **Follow-up.** One, after 4 to 5 days, one line, new information if any.
@@ -84,8 +101,9 @@ too, skip the company. Never fill a gap with a guess.
 - No invented facts, numbers, customers, or recipient names.
 - No second framework, no stacked hooks: one hook per email.
 - Do not email more than 2 people at one company.
-- LinkedIn limits are real. Free accounts: a monthly cap on searches and
-  non-connection profile views, a daily profile-view ceiling, about 3 notes per
-  month on connection requests, and a roughly one-week invitation ban when
-  tripped. Respect `contacts.py quota` and stop when LinkedIn shows a warning.
+- LinkedIn limits are real. Caps used here: 200 profile lookups per day and 150
+  connection requests per ISO week for the agent (the owner sends the other 50
+  of a 200 weekly allowance himself). Count with `contacts.py quota N --kind
+  lookup|invite`. Spread invites across the week, since LinkedIn also restricts
+  bursts, and stop at the first LinkedIn warning.
 - Render and read 20 drafts before any bulk run.

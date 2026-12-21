@@ -7,7 +7,10 @@
   uv run contacts.py add --name N --designation D --company C \
       --linkedin URL --emails a@x.com,b@y.com [--email-source jd|site|github|guessed] [--status "draft r123"]
   uv run contacts.py list [--company C]
-  uv run contacts.py quota [N]     # record N non-connection profile views today; exit 1 when over the cap
+  uv run contacts.py quota [N] [--kind lookup|invite]
+      lookup: non-connection profile views, 200 per day
+      invite: connection requests sent by the agent, 150 per ISO week (the other 50 of the weekly 200 are the owner's)
+      records N, prints usage, exits 1 when over the cap
 
 Rows are merged on LinkedIn vanity, any shared email, or (name, company).
 Emails accumulate as a comma-separated list. Files live next to the caller's cwd.
@@ -24,7 +27,7 @@ from openpyxl.styles import Font
 
 SHEET = "contacts.xlsx"
 QUOTA = "linkedin_quota.json"
-DAILY_LOOKUP_CAP = 200
+CAPS = {"lookup": 200, "invite": 150}
 HEADERS = ["Name", "Designation", "Company", "LinkedIn URL", "Emails",
            "Email Source", "Date Added", "Outreach Status"]
 NAME, DESIG, COMPANY, LINKEDIN, EMAILS, SOURCE, ADDED, STATUS = range(8)
@@ -108,12 +111,14 @@ def cmd_list(a):
 
 
 def cmd_quota(a):
-    today = dt.date.today().isoformat()
+    d = dt.date.today()
+    period = d.isoformat() if a.kind == "lookup" else "%d-W%02d" % d.isocalendar()[:2]
     data = json.load(open(QUOTA)) if os.path.exists(QUOTA) else {}
-    data[today] = data.get(today, 0) + a.n
+    bucket = data.setdefault(a.kind, {})
+    bucket[period] = bucket.get(period, 0) + a.n
     json.dump(data, open(QUOTA, "w"))
-    print(f"{data[today]}/{DAILY_LOOKUP_CAP} lookups today")
-    return 1 if data[today] > DAILY_LOOKUP_CAP else 0
+    print(f"{bucket[period]}/{CAPS[a.kind]} {a.kind} ({period})")
+    return 1 if bucket[period] > CAPS[a.kind] else 0
 
 
 def main() -> int:
@@ -128,6 +133,7 @@ def main() -> int:
     ls.set_defaults(fn=cmd_list)
     q = sub.add_parser("quota")
     q.add_argument("n", nargs="?", type=int, default=0)
+    q.add_argument("--kind", choices=sorted(CAPS), default="lookup")
     q.set_defaults(fn=cmd_quota)
     a = ap.parse_args()
     return a.fn(a) or 0

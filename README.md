@@ -9,8 +9,8 @@ Works with any agent that loads `SKILL.md` skills (Claude Code, OMP, and similar
 | Path | Purpose |
 |---|---|
 | `SKILL.md` | The workflow: dossier, people, email address, write, lint, draft, follow-up |
-| `scripts/draft_lint.py` | Fails drafts over 100 words, with a long subject, banned phrases, dashes, placeholders, no company name, no number |
-| `scripts/contacts.py` | Keeps `contacts.xlsx` (name, designation, company, LinkedIn URL, emails) and a daily LinkedIn lookup quota |
+| `scripts/draft_lint.py` | Fails drafts that are long, use brochure or machine-sounding phrases, skip the who-I-am opener, have no contractions, no admitted gap, no question, or evenly sized sentences |
+| `scripts/contacts.py` | Keeps `contacts.xlsx` (name, designation, company, LinkedIn URL, emails) and LinkedIn quotas: 200 lookups/day, 150 invites/week |
 
 ## Install
 
@@ -28,7 +28,7 @@ uv run scripts/draft_lint.py draft.txt --company Acme
 
 ## Basis
 
-The rules come from public write-ups of student and new-grad cold email results and from open sales-research skills. The numbers are anecdotal and mostly vendor-sourced, so treat them as direction, not proof.
+The rules come from public write-ups of student and new-grad cold email results, Indian internship playbooks, open sales-research skills, and founders' complaints about AI-written email. The numbers are anecdotal and mostly vendor-sourced, so treat them as direction, not proof.
 
 ## Notes
 
