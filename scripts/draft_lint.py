@@ -6,7 +6,10 @@ Draft file format:
 
     <body>
 
-Usage: draft_lint.py draft.txt --company "Acme" [--dossier dossiers/acme.json]
+Usage: draft_lint.py draft.txt --company "Acme" [--dossier dossiers/acme.json] [--siblings other.txt ...]
+
+--siblings: other drafts to people at the same company. Fails if this draft shares an
+opening sentence or too many 4-word phrases with any of them.
 """
 import argparse
 import json
@@ -103,11 +106,37 @@ def lint(text: str, company: str, dossier: dict | None) -> list[str]:
     return problems
 
 
+def grams(text: str) -> set:
+    w = re.findall(r"[a-z']+", text.lower())
+    return {" ".join(w[i:i + 4]) for i in range(len(w) - 3)}
+
+
+def body_of(text: str) -> str:
+    return text.split("\n\n", 1)[1].replace("**", "") if "\n\n" in text else text
+
+
+def sibling_problems(text: str, siblings: list[str]) -> list[str]:
+    out = []
+    mine = body_of(text)
+    first = re.split(r"(?<=[.?!])\s", mine.split("\n\n", 1)[-1].strip())[0].lower()
+    for path in siblings:
+        with open(path, encoding="utf-8") as fh:
+            other = body_of(fh.read())
+        o_first = re.split(r"(?<=[.?!])\s", other.split("\n\n", 1)[-1].strip())[0].lower()
+        if first and first == o_first:
+            out.append(f"siblings: same opening sentence as {path}")
+        a, b = grams(mine), grams(other)
+        if a and b and len(a & b) / min(len(a), len(b)) > 0.25:
+            out.append(f"siblings: too much shared wording with {path}")
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("draft")
     ap.add_argument("--company", required=True)
     ap.add_argument("--dossier")
+    ap.add_argument("--siblings", nargs="*", default=[])
     a = ap.parse_args()
     with open(a.draft, encoding="utf-8") as fh:
         text = fh.read()
@@ -115,7 +144,7 @@ def main() -> int:
     if a.dossier:
         with open(a.dossier, encoding="utf-8") as fh:
             dossier = json.load(fh)
-    problems = lint(text, a.company, dossier)
+    problems = lint(text, a.company, dossier) + sibling_problems(text, a.siblings)
     for p in problems:
         print("FAIL", p)
     if not problems:

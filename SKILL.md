@@ -28,11 +28,15 @@ third touch starts to hurt.
    company site (home, about, product, careers, blog or changelog), the posting,
    the GitHub org, one search for recent launches or funding. Delegate this to a
    subagent with shell access; it needs no browser.
-3. **People.** At most 2 per company: one decision-maker (founder, CTO, eng
-   manager; at 100+ people the hiring manager for the team) and one engineer
-   or recruiter. Cheapest source first: posting poster, site team page, GitHub
-   commits, search `site:linkedin.com/in "<company>"`. Open LinkedIn profiles
-   last, and count each non-connection profile view with `contacts.py quota`.
+3. **People.** Every senior person you can verify at the company, not one:
+   founders, C-level, VPs, heads, directors, engineering managers and leads,
+   senior engineers on the relevant team, and the HR or recruiting lead. Each
+   gets a separate email written for their role (founder: product and stage;
+   tech lead: a technical detail; HR: role fit and logistics). Cheapest source
+   first: posting poster, site team page, GitHub commits, search
+   `site:linkedin.com/in "<company>"`. Open LinkedIn profiles last, and count
+   each non-connection profile view with `contacts.py quota`. A research
+   subagent can build the dossier and people list in parallel across companies.
 4. **Email address.** Prefer one stated in the posting, on the site, or in
    GitHub commits. A pattern guess (`first@`, `first.last@`) is allowed only
    when marked `guessed` in the sheet; never draft to a guess when a stated
@@ -112,7 +116,8 @@ too, skip the company. Never fill a gap with a guess.
 
 - No invented facts, numbers, customers, or recipient names.
 - No second framework, no stacked hooks: one hook per email.
-- Do not email more than 2 people at one company.
+- Emails to different people at one company must differ in opener, structure,
+  and proof. Check with `draft_lint.py draft.txt --company X --siblings other.txt`.
 - LinkedIn limits are real. Caps used here: 200 profile lookups per day and 150
   connection requests per ISO week for the agent (the owner sends the other 50
   of a 200 weekly allowance himself). Count with `contacts.py quota N --kind
