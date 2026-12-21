@@ -56,7 +56,16 @@ third touch starts to hurt.
    - **Ask** is a small question: "Is the role still open?", "Would a quick chat
      work?", "What would a small trial task look like?" Not "any open position",
      never a referral or mentoring request.
-   - Vary sentence length. Use contractions (I'm, I've, haven't). Warm sign-off:
+   - **Bold 2 or 3 short spans** (5 words max each) for what a reader with ten
+     seconds must catch: who you are ("final-year CSE student"), the proof
+     ("95 merged PRs"), sometimes the ask. Write them as `**text**` in the draft.
+     More than 3 looks like a mass mailer.
+   - **Do not reuse one skeleton.** Across a batch, vary the opener (start with
+     the company hook in one, the role in another), the order, and the length.
+     Three emails built the same way read like one template.
+   - Plainer is more human: fragments are fine ("Haven't built that before."),
+     skip polished transitions, and avoid stock admiration ("caught my eye",
+     "fun problem"). Use contractions. Sign off with the first name only, or
      "Thanks," then first name. No "Respected Sir/Madam", no "kindly".
    - **Avoid the AI register** (Paul Graham: a "hard-hitting journalistic
      style" that "feels like being lied to"): punchy verdicts, "X, instead of
@@ -71,8 +80,11 @@ third touch starts to hurt.
    phrases, a who-I-am opener, contractions, an admitted gap, a question, and
    sentence-length variety. Then read the draft once as the recipient. If any
    sentence sounds like a LinkedIn post, rewrite it plainer.
-8. **Draft.** Create the mail as a Gmail draft. Never send. Log the draft ID,
-   update the sheet's Outreach Status, add the company to the dedup list.
+8. **Draft.** `python3 scripts/render_html.py draft.txt > d.json` turns the
+   `**bold**` spans into an HTML part (plain part keeps no asterisks). Create the
+   Gmail draft from it: `draft_email -j @d.json --to <addr> [--attachments cv.pdf]`.
+   Never send. Log the draft ID, update the sheet's Outreach Status, add the
+   company to the dedup list.
 9. **Follow-up.** One, after 4 to 5 days, one line, new information if any.
    Stop after that.
 

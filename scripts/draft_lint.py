@@ -30,7 +30,9 @@ BANNED = [
 PUNCHY = [
     "the hard part", "the hard bit", "the real ", "the key ", "instead of",
     "rather than", "that's what", "which earned", "which got me", "here's the thing",
+    "caught my eye", "made me smile", "fun problem", "felt familiar", "a side of",
 ]
+MIN_BOLD, MAX_BOLD, MAX_BOLD_WORDS = 2, 3, 5
 BANNED_SUBJECT = ["application", "opportunity", "request", "tejas"]
 ADMISSION = r"\b(haven't|have not|never|not sure|still learning|not a |no experience|new to|don't know|learning on the job)\b"
 
@@ -40,8 +42,15 @@ def lint(text: str, company: str, dossier: dict | None) -> list[str]:
     m = re.match(r"\s*Subject:\s*(.+?)\s*\n\s*\n(.*)", text, re.S)
     if not m:
         return ["format: expected 'Subject: ...' then a blank line then the body"]
-    subject, body = m.group(1), m.group(2).strip()
+    subject, raw_body = m.group(1), m.group(2).strip()
+    spans = re.findall(r"\*\*(.+?)\*\*", raw_body)
+    body = raw_body.replace("**", "")
     low_body, low_subject = body.lower(), subject.lower()
+    if not MIN_BOLD <= len(spans) <= MAX_BOLD:
+        problems.append(f"bold: {len(spans)} bold spans, want {MIN_BOLD} to {MAX_BOLD} (who you are, proof, maybe the ask)")
+    for s in spans:
+        if len(s.split()) > MAX_BOLD_WORDS:
+            problems.append(f"bold: span too long ({len(s.split())} words): {s[:40]}")
 
     if len(subject) > MAX_SUBJECT_CHARS:
         problems.append(f"subject: {len(subject)} chars, max {MAX_SUBJECT_CHARS}")
@@ -72,8 +81,8 @@ def lint(text: str, company: str, dossier: dict | None) -> list[str]:
         problems.append("body: more than 2 links")
 
     # Human-voice checks.
-    if not re.search(r"\bI'm\b|\bI am\b|\bI’m\b", body[:200]):
-        problems.append("voice: first 200 chars should say who you are ('I'm Name, a ... student')")
+    if not re.search(r"\bI'm\b|\bI am\b|\bI’m\b", body[:350]):
+        problems.append("voice: first 350 chars should say who you are ('I'm Name, a ... student')")
     if "student" not in low_body:
         problems.append("voice: never says you are a student (Indian founders look for it)")
     if not re.search(r"\b\w+['’](?:m|ve|s|t|d|ll|re)\b", body):

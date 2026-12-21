@@ -10,6 +10,7 @@ Works with any agent that loads `SKILL.md` skills (Claude Code, OMP, and similar
 |---|---|
 | `SKILL.md` | The workflow: dossier, people, email address, write, lint, draft, follow-up |
 | `scripts/draft_lint.py` | Fails drafts that are long, use brochure or machine-sounding phrases, skip the who-I-am opener, have no contractions, no admitted gap, no question, or evenly sized sentences |
+| `scripts/render_html.py` | Turns `**bold**` spans in a draft into a Gmail-ready JSON with plain and HTML parts |
 | `scripts/contacts.py` | Keeps `contacts.xlsx` (name, designation, company, LinkedIn URL, emails) and LinkedIn quotas: 200 lookups/day, 150 invites/week |
 
 ## Install
