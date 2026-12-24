@@ -67,14 +67,19 @@ def load():
     return wb, ws
 
 
+ROLE_INBOX = {"info", "hello", "hi", "contact", "contactus", "careers", "career", "jobs", "hr", "support", "team", "admin", "sales", "founders", "hey", "mail", "office"}
+
+def personal(emails):
+    return {e.lower() for e in emails if e.split("@")[0].lower() not in ROLE_INBOX}
+
 def find_row(ws, name, company, linkedin, emails):
     v = vanity(linkedin)
-    new_emails = {e.lower() for e in emails}
+    new_emails = personal(emails)
     for r in range(2, ws.max_row + 1):
         row = [ws.cell(r, c + 1).value or "" for c in range(8)]
         if v and vanity(row[LINKEDIN]) == v:
             return r
-        if new_emails & {e.lower() for e in split(row[EMAILS])}:
+        if new_emails & personal(split(row[EMAILS])):
             return r
         if name and row[NAME].lower() == name.lower() and row[COMPANY].lower() == (company or "").lower():
             return r
@@ -140,4 +145,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    import fcntl, os
+    with open("/tmp/auto-apply-log.lock", "w") as _lk:
+        fcntl.flock(_lk, fcntl.LOCK_EX)
+        sys.exit(main())

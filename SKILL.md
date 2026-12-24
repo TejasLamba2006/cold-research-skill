@@ -57,6 +57,13 @@ third touch starts to hurt.
    - **One honest gap**, from the profile or the posting: what you have not
      done, or do not know. "I haven't built a logistics app before." This
      lowers their risk and is the strongest human signal. It must be true.
+   - **One raw personal line** near the end (the Soham Parekh pattern: "I don't
+     have many hobbies outside coding... building is the only thing I'm good
+     at"). A plain, slightly vulnerable sentence about focus or what you
+     actually spend time on. It reads as intensity, not politeness, and it is
+     the line recruiters remember. It must be true: take it from the profile
+     or the user, never invent hobbies or traits. Reword it per email; two
+     mails to one company must not carry the same sentence.
    - **Ask** is a small question: "Is the role still open?", "Would a quick chat
      work?", "What would a small trial task look like?" Not "any open position",
      never a referral or mentoring request.
