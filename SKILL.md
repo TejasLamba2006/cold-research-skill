@@ -57,6 +57,15 @@ third touch starts to hurt.
    - **One honest gap**, from the profile or the posting: what you have not
      done, or do not know. "I haven't built a logistics app before." This
      lowers their risk and is the strongest human signal. It must be true.
+   - **Soham format (when the user asks for it, `draft_lint.py --style soham`):**
+     the email is five short blocks in this order: opener "I love everything
+     about what X is doing" plus one specific fact and a true no-hobbies,
+     building, heads-down, 0 to 1 or 1 to 100 line; "wanted to see if there's
+     room for an engineer on the early team"; one dense credentials sentence
+     with links; one stack paragraph naming something shipped; "I'd love to be
+     part of the early team at X" close. Subject "Engineering at X". Every
+     claim stays true; the lint then drops the student/gap/question checks and
+     keeps dashes, placeholders, link and word limits.
    - **One raw personal line** near the end (the Soham Parekh pattern: "I don't
      have many hobbies outside coding... building is the only thing I'm good
      at"). A plain, slightly vulnerable sentence about focus or what you
