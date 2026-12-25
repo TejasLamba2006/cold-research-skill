@@ -141,3 +141,4 @@ too, skip the company. Never fill a gap with a guess.
   lookup|invite`. Spread invites across the week, since LinkedIn also restricts
   bursts, and stop at the first LinkedIn warning.
 - Render and read 20 drafts before any bulk run.
+- Close every browser tab you open as soon as you are done with it, and list open tabs before you report, so RAM and CPU stay free. Never close tabs you did not open.
